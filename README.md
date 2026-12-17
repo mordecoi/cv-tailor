@@ -81,8 +81,6 @@ python scripts/ordenar.py                 # sort the current directory
 python scripts/ordenar.py . --dry-run     # preview without moving anything
 ```
 
-These month folders hold personal data and are git-ignored.
-
 ### Rendering an existing HTML to PDF
 
 ```bash
