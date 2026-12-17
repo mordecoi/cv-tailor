@@ -1,0 +1,222 @@
+/*
+  Base stylesheet for resume/CV HTML templates exported to PDF.
+  Derived from an earlier hand-written CV layout and normalized for reuse.
+*/
+
+:root {
+  --page-width: 8.5in;
+  --page-padding-y: 0.6in;
+  --page-padding-x: 0.7in;
+  --page-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --paper-bg: #ffffff;
+  --canvas-bg: #f1f5f9;
+  --text: #1e293b;
+  --heading: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #0891b2;
+  --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-body: 10.5pt;
+  --font-size-h1: 22pt;
+  --font-size-h2: 12pt;
+  --font-size-subtitle: 12pt;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--canvas-bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: var(--font-size-body);
+}
+
+.page {
+  background: var(--paper-bg);
+  width: var(--page-width);
+  margin: 1.5rem auto;
+  padding: var(--page-padding-y) var(--page-padding-x);
+  box-shadow: var(--page-shadow);
+  border-top: 6px solid var(--accent);
+  position: relative;
+}
+
+header {
+  text-align: center;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  text-transform: uppercase;
+  font-size: var(--font-size-h1);
+  letter-spacing: 1px;
+  color: var(--heading);
+  margin-bottom: 0.2rem;
+}
+
+.subtitle {
+  font-size: var(--font-size-subtitle);
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.contact-info {
+  font-size: 10pt;
+  color: var(--muted);
+}
+
+.contact-info span {
+  margin: 0 8px;
+}
+
+.contact-info a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.2rem;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.entry {
+  margin-bottom: 1.2rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 11pt;
+  color: #000000;
+}
+
+.company {
+  font-weight: 600;
+  font-style: italic;
+  color: #475569;
+}
+
+.date-location {
+  font-size: 9.5pt;
+  color: var(--muted);
+  font-style: italic;
+  text-align: right;
+  white-space: nowrap;
+}
+
+ul {
+  list-style-type: square;
+  margin-left: 1.3rem;
+  margin-top: 0.3rem;
+}
+
+li {
+  margin-bottom: 0.3rem;
+  break-inside: avoid;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0.6rem;
+  font-size: 10pt;
+  align-items: baseline;
+}
+
+.skill-category {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.no-print {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--heading);
+  color: white;
+  font-family: var(--font-body);
+}
+
+.btn-print {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page {
+    margin: 0 !important;
+    padding: 0.4in 0.5in !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border-top: 6px solid var(--accent) !important;
+    background: white !important;
+  }
+
+  @page {
+    margin: 0;
+    size: letter;
+  }
+
+  header {
+    border-bottom: 2px solid var(--border) !important;
+  }
+
+  h2 {
+    border-bottom: 1px solid var(--border) !important;
+  }
+}

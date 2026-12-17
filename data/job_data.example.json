@@ -1,0 +1,59 @@
+{
+  "personal_info": {
+    "first_name": "Nombre",
+    "last_name": "Apellido",
+    "email": "correo@dominio.com",
+    "phone": "+00 000 000 0000",
+    "location": {
+      "city": "Ciudad",
+      "province": "Provincia",
+      "country": "País",
+      "availability": ["Remote", "Hybrid", "On-site"],
+      "preferred_timezones": ["UTC-3"]
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/usuario",
+      "github": "https://github.com/usuario"
+    }
+  },
+  "education": [
+    {
+      "degree": "Carrera",
+      "institution": "Universidad",
+      "status": "Estado (ej. Último año)",
+      "estimated_graduation": "Mes Año",
+      "academic_highlights": ["Materia relevante 1", "Materia relevante 2"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Puesto",
+      "company": "Empresa",
+      "period": "Mes Año - Mes Año",
+      "is_current": false,
+      "highlights": [
+        "Logro o responsabilidad concreta",
+        "Otro logro, idealmente cuantificable"
+      ],
+      "technologies": ["Tecnología 1", "Tecnología 2"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Nombre del proyecto",
+      "technologies": "Python, FastAPI",
+      "year": "Año",
+      "highlights": ["Qué hace y qué impacto tuvo"]
+    }
+  ],
+  "skills": {
+    "languages": [
+      {"name": "Python", "level": "Avanzado", "frameworks": ["FastAPI", "Pandas"]}
+    ],
+    "tools_and_devops": ["Git", "Docker", "Linux CLI"]
+  },
+  "languages": [
+    {"language": "Español", "proficiency": "Nativo"},
+    {"language": "Inglés", "proficiency": "Avanzado (C1)"}
+  ]
+}

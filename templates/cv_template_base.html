@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CV - {{ nombre|default('Nombre Apellido', true) }}</title>
+    <style>
+        /* CSS inyectado desde tu resume-base.css */
+        :root {
+          --page-width: 8.5in;
+          --page-padding-y: 0.6in;
+          --page-padding-x: 0.7in;
+          --page-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          --paper-bg: #ffffff;
+          --canvas-bg: #f1f5f9;
+          --text: #1e293b;
+          --heading: #0f172a;
+          --muted: #64748b;
+          --border: #e2e8f0;
+          --accent: #0891b2; /* Podés cambiar este color por script si querés matchear a la empresa */
+          --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          --font-size-body: 10.5pt;
+          --font-size-h1: 22pt;
+          --font-size-h2: 12pt;
+          --font-size-subtitle: 12pt;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        
+        body {
+          font-family: var(--font-body);
+          background-color: var(--canvas-bg);
+          color: var(--text);
+          line-height: 1.5;
+          font-size: var(--font-size-body);
+        }
+
+        .page {
+          background: var(--paper-bg);
+          width: var(--page-width);
+          margin: 1.5rem auto;
+          padding: var(--page-padding-y) var(--page-padding-x);
+          box-shadow: var(--page-shadow);
+          border-top: 6px solid var(--accent);
+          position: relative;
+        }
+
+        header {
+          text-align: center;
+          border-bottom: 2px solid var(--border);
+          padding-bottom: 1rem;
+          margin-bottom: 1.5rem;
+        }
+
+        h1 {
+          text-transform: uppercase;
+          font-size: var(--font-size-h1);
+          letter-spacing: 1px;
+          color: var(--heading);
+          margin-bottom: 0.2rem;
+        }
+
+        .subtitle {
+          font-size: var(--font-size-subtitle);
+          color: var(--accent);
+          font-weight: 700;
+          text-transform: uppercase;
+          margin-bottom: 0.5rem;
+        }
+
+        .contact-info { font-size: 10pt; color: var(--muted); }
+        .contact-info span { margin: 0 8px; }
+        .contact-info a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+        section { margin-bottom: 1.5rem; }
+
+        h2 {
+          font-size: var(--font-size-h2);
+          text-transform: uppercase;
+          border-bottom: 1px solid var(--border);
+          margin-bottom: 0.8rem;
+          padding-bottom: 0.2rem;
+          color: var(--heading);
+          font-weight: 700;
+        }
+
+        .entry {
+          margin-bottom: 1.2rem;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .entry-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 1rem;
+          margin-bottom: 0.2rem;
+        }
+
+        .title { font-weight: 700; font-size: 11pt; color: #000000; }
+        .company { font-weight: 600; font-style: italic; color: #475569; }
+        .date-location { font-size: 9.5pt; color: var(--muted); font-style: italic; text-align: right; white-space: nowrap; }
+
+        ul { list-style-type: square; margin-left: 1.3rem; margin-top: 0.3rem; }
+        li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+        .skills-grid {
+          display: grid;
+          grid-template-columns: 180px 1fr;
+          gap: 0.6rem;
+          font-size: 10pt;
+          align-items: baseline;
+        }
+        .skill-category { font-weight: 700; color: var(--accent); }
+
+        @media print {
+          html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          .no-print { display: none !important; }
+          .page {
+            margin: 0 !important;
+            padding: 0.4in 0.5in !important;
+            width: 100% !important;
+            box-shadow: none !important;
+            border-top: 6px solid var(--accent) !important;
+          }
+          @page { margin: 0; size: letter; }
+          header { border-bottom: 2px solid var(--border) !important; }
+          h2 { border-bottom: 1px solid var(--border) !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>{{ nombre|default('Nombre Apellido', true) }}</h1>
+            <div class="subtitle">{{ resumen|default('Perfil profesional', true) }}</div>
+            <div class="contact-info">
+              <span>📍 {{ ubicacion|default('Ubicación no especificada', true) }}</span>
+              <span>✉️ {{ email|default('email@dominio.com', true) }}</span>
+              <span>🔗 {{ linkedin|default('linkedin.com/in/usuario', true) }}</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Habilidades Técnicas</h2>
+            <div class="skills-grid">
+              {% set skills = habilidades|default({}, true) %}
+              {% if skills is mapping and skills %}
+                {% for categoria, lista_habilidades in skills.items() %}
+                <div class="skill-category">{{ categoria|capitalize }}:</div>
+                <div>
+                  {% if lista_habilidades is iterable and lista_habilidades is not string %}
+                    {{ lista_habilidades|join(', ') }}
+                  {% else %}
+                    {{ lista_habilidades|default('No especificado', true) }}
+                  {% endif %}
+                </div>
+                {% endfor %}
+              {% else %}
+                <div class="skill-category">General:</div>
+                <div>No se cargaron habilidades</div>
+              {% endif %}
+            </div>
+        </section>
+
+        <section>
+            <h2>Experiencia Profesional</h2>
+            {% for exp in experiencia|default([], true) %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div>
+                  <span class="title">{{ exp.puesto|default('Puesto', true) }}</span> 
+                  <span class="company">| {{ exp.empresa|default('Empresa', true) }}</span>
+                    </div>
+                <div class="date-location">{{ exp.fecha|default('Fecha', true) }}</div>
+                </div>
+                <ul>
+                {% for logro in exp.logros|default([], true) %}
+                    <li>{{ logro }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2>Proyectos Destacados</h2>
+            {% for proj in proyectos|default([], true) %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div>
+                  <span class="title">{{ proj.nombre|default('Proyecto', true) }}</span>
+                  <span class="company">| {{ proj.tecnologias|default('Tecnologías', true) }}</span>
+                    </div>
+                <div class="date-location">{{ proj.fecha|default('Fecha', true) }}</div>
+                </div>
+                <ul>
+                {% for detalle in proj.detalles|default([], true) %}
+                    <li>{{ detalle }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2>Educación</h2>
+            {% for edu in educacion|default([], true) %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div>
+                  <span class="title">{{ edu.titulo|default('Título', true) }}</span>
+                  <span class="company">| {{ edu.institucion|default('Institución', true) }}</span>
+                    </div>
+                <div class="date-location">{{ edu.fecha|default('Fecha', true) }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+</body>
+</html>

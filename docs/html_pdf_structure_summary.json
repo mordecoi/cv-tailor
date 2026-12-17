@@ -1,0 +1,152 @@
+{
+  "scope": {
+    "workspace": "cvs",
+    "description": "General structure of HTML CV templates used to generate PDFs",
+    "files_observed": "~25 hand-written HTML CV variants (one per job application), kept in the git-ignored MM-YYYY/ folders"
+  },
+  "shared_structure": {
+    "document_shell": [
+      "<!DOCTYPE html>",
+      "<html lang=\"es\" or <html lang=\"en\">",
+      "<head> with inline <style>",
+      "<body>",
+      "<div class=\"no-print\"> optional print button/instructions",
+      "<div class=\"page\"> main printable container"
+    ],
+    "page_layout": [
+      "header with name/title/contact details",
+      "one or more <section> blocks",
+      "each section contains multiple .entry blocks or a skills grid",
+      "each entry uses .entry-header to align title/company on the left and date/location on the right",
+      "bullet lists are commonly rendered with <ul><li> inside each entry"
+    ],
+    "frequent_classes": [
+      "page",
+      "no-print",
+      "btn-print",
+      "subtitle",
+      "contact-info",
+      "section",
+      "entry",
+      "entry-header",
+      "title",
+      "company",
+      "date-location",
+      "skills-grid",
+      "skill-category",
+      "availability-badge"
+    ],
+    "common_content_order": [
+      "name header",
+      "subtitle or role line",
+      "contact information",
+      "skills section",
+      "experience section",
+      "education section",
+      "languages section or embedded language skill block"
+    ]
+  },
+  "shared_css": {
+    "layout_rules": [
+      "page container centered with fixed paper-like width",
+      "white background with subtle border or shadow",
+      "padding around the page for print-friendly spacing",
+      "max-width constrained to look like a resume sheet",
+      "body uses a clean sans-serif stack such as Segoe UI, Helvetica, Arial, or system UI"
+    ],
+    "typography_rules": [
+      "h1 is the main name, usually 18px to 24px equivalent",
+      "h2 section headers are uppercase, bold, and underlined or separated by a border",
+      "subtitle is smaller than h1 and summarizes the target role",
+      "contact text is small and often centered or left aligned depending on the variant"
+    ],
+    "entry_rules": [
+      "entry blocks have spacing between them to avoid crowding",
+      "entry-header uses flexbox to align main text and dates on opposite sides",
+      "company is typically bold or semibold",
+      "date-location is smaller and right aligned",
+      "lists use compact margins and readable line-height"
+    ],
+    "skills_rules": [
+      "skills are usually shown in a two-column grid",
+      "left column is a category label such as Tools or Languages",
+      "right column contains a short list or comma-separated set of skills",
+      "some variants replace the grid with card-like skill items"
+    ],
+    "print_rules": [
+      "@media print hides .no-print",
+      "@media print removes box-shadow",
+      "@media print resets page margins or uses a smaller paper margin",
+      "@page is defined explicitly in most files, often letter size",
+      "print-color-adjust: exact or -webkit-print-color-adjust: exact appears in some files",
+      "a few files set background printing on or off depending on the design goal"
+    ],
+    "accent_patterns": [
+      "accent color is reused for borders, links, and section separators",
+      "header top or bottom border often carries the accent color",
+      "accent colors vary by template, but the overall layout remains the same"
+    ]
+  },
+  "observed_variants": [
+    {
+      "file_group": "general or minimal templates",
+      "notes": [
+        "more compact and neutral",
+        "fewer decorative elements",
+        "good for a generic CV base"
+      ]
+    },
+    {
+      "file_group": "corporate or target-company variants",
+      "notes": [
+        "accent color and wording are adjusted to the target company",
+        "some variants use a more modern or branded header treatment",
+        "one variant uses a more Microsoft-like visual style"
+      ]
+    },
+    {
+      "file_group": "english-language variants",
+      "notes": [
+        "same base structure with English headings and labels",
+        "date formatting and role titles are localized for the target audience"
+      ]
+    },
+    {
+      "file_group": "specialized or badge-based variants",
+      "notes": [
+        "include an availability or status badge",
+        "the badge is used as a visual cue above the skills or summary area"
+      ]
+    }
+  ],
+  "possible_improvements": [
+    {
+      "title": "Extract shared CSS into a base template",
+      "why": "Most files repeat the same layout and print rules, so a shared stylesheet or template would reduce maintenance cost."
+    },
+    {
+      "title": "Normalize print rules across all templates",
+      "why": "Some files use different @page margins, page sizes, or background handling, which can create inconsistent PDF output."
+    },
+    {
+      "title": "Add break control for entries",
+      "why": "break-inside: avoid would help prevent a single experience item from splitting awkwardly across PDF pages."
+    },
+    {
+      "title": "Unify the skills section schema",
+      "why": "A consistent data model for skills would make the HTML easier to generate automatically from JSON."
+    },
+    {
+      "title": "Use a single semantic contact block",
+      "why": "The contact area could be standardized so every template renders the same structure and spacing."
+    },
+    {
+      "title": "Parameterize theme accents",
+      "why": "Color, border thickness, and header emphasis could be derived from a config instead of being hardcoded per file."
+    }
+  ],
+  "notes": {
+    "summary": "The templates are intentionally variant-specific, but they share a stable resume-like layout that is suitable for JSON-driven generation.",
+    "best_fit_model": "base template plus theme overrides per target role or company"
+  }
+}

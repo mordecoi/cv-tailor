@@ -1,0 +1,28 @@
+# --- CVs generados (datos personales) ---
+# Carpetas mensuales creadas por scripts/ordenar.py (ej. 12-2025/, 03-2026/)
+/[0-9][0-9]-[0-9][0-9][0-9][0-9]/
+# CVs sueltos en la raíz antes de ordenarlos
+/*.pdf
+/*.html
+/cv_*
+*.pdf
+
+# Datos personales reales (usar data/job_data.example.json como plantilla)
+data/job_data.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# --- Secretos / entorno ---
+.env
+.env.*
+
+# --- Editores / SO ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

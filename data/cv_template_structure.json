@@ -1,0 +1,41 @@
+{
+  "nombre": "Nombre Apellido",
+  "resumen": "Perfil profesional resumido en una línea",
+  "ubicacion": "Ciudad, País",
+  "email": "correo@dominio.com",
+  "linkedin": "https://www.linkedin.com/in/usuario",
+  "habilidades": {
+    "lenguajes": "Python, SQL, JavaScript",
+    "herramientas": "Git, Docker, Linux, Jira",
+    "metodologias": "Agile, Scrum, Kanban"
+  },
+  "experiencia": [
+    {
+      "puesto": "Puesto",
+      "empresa": "Empresa",
+      "fecha": "Mes Año - Mes Año",
+      "logros": [
+        "Logro cuantificable o aporte relevante",
+        "Responsabilidad clave alineada a la vacante"
+      ]
+    }
+  ],
+  "proyectos": [
+    {
+      "nombre": "Nombre del proyecto",
+      "tecnologias": "Python, FastAPI, PostgreSQL",
+      "fecha": "Año",
+      "detalles": [
+        "Descripción breve del alcance e impacto",
+        "Resultado o métrica relevante"
+      ]
+    }
+  ],
+  "educacion": [
+    {
+      "titulo": "Carrera o certificación",
+      "institucion": "Institución",
+      "fecha": "Año o estado"
+    }
+  ]
+}
