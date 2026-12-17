@@ -89,7 +89,3 @@ These month folders hold personal data and are git-ignored.
 ```bash
 python src/creadorPDF.py my_cv.html my_cv.pdf
 ```
-
-## Privacy
-
-Your real CV data (`data/job_data.json`), the generated PDFs/HTMLs and the month folders are listed in `.gitignore` and never get committed. Note that the contents of `job_data.json` are sent to the Gemini API on every run.
