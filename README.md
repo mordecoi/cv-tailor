@@ -22,7 +22,6 @@ job posting ──► Gemini (tailorCV) ──► JSON ──► Jinja2 (renderH
 │   └── resume-base.css         # Reference stylesheet the template's CSS comes from
 ├── data/
 │   ├── job_data.example.json   # Placeholder for your base CV data
-│   ├── job_data.json           # Your real data (git-ignored)
 │   └── cv_template_structure.json  # JSON shape Gemini must return
 ├── scripts/
 │   ├── ordenar.py              # Sorts generated CVs into MM-YYYY folders
